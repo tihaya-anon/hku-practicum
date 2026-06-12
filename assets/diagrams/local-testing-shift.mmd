@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  B1["Before<br/>code inspection<br/>manual reasoning"] --> B2["confidence<br/>stays implicit"]
+  A1["After<br/>Kafka input<br/>Flink output"] --> A2["offline comparison<br/>target check"] --> A3["observable<br/>confidence"]
+  B2 -. replaced by evidence .-> A3
+
+  classDef before fill:#ffffff,stroke:#94a3b8,stroke-width:2px,color:#1f2430;
+  classDef after fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class B1,B2 before;
+  class A1,A2,A3 after;

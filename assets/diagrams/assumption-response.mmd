@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  API["API stability<br/>DGB"] --> Uncertain["track<br/>uncertainty"]
+  Precision["Precision meaning<br/>DGB"] --> Confirm["confirm<br/>meaning"]
+  History["Code fix<br/>ORDI / DYM"] --> Backfill["repair<br/>history"]
+  Uncertain --> Habit["debug the<br/>assumption"]
+  Confirm --> Habit
+  Backfill --> Habit
+
+  classDef signal fill:#ffffff,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef response fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#1f2430;
+  classDef focus fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class API,Precision,History signal;
+  class Uncertain,Confirm,Backfill response;
+  class Habit focus;

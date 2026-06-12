@@ -1,0 +1,9 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  Transform["Transform<br/>interpretation"] --> Aggregate["Aggregate<br/>derived meaning"] --> Metadata["CDC / metadata<br/>context flow"] --> Downstream["Downstream<br/>reliable tables"]
+  Transform -. validates .-> Downstream
+
+  classDef base fill:#ffffff,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef focus fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class Transform,Aggregate base;
+  class Metadata,Downstream focus;

@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  Manual["manual<br/>comparison"] --> Compare["offline-realtime<br/>comparison"]
+  Onboard["chain<br/>onboarding"] --> Notes["procedure<br/>notes"]
+  Scaffold["repeated<br/>scaffolding"] --> Auto["auto-development<br/>skills"]
+  Compare --> Workflow["repeatable<br/>workflow"]
+  Notes --> Workflow
+  Auto --> Workflow
+
+  classDef pain fill:#ffffff,stroke:#94a3b8,stroke-width:2px,color:#1f2430;
+  classDef check fill:#f8fafc,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef focus fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class Manual,Onboard,Scaffold pain;
+  class Compare,Notes,Auto check;
+  class Workflow focus;

@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  Local["Local completion<br/>compile, fix, deploy"] --> Gap["not enough"]
+  Meaning["Expected<br/>meaning"] --> Validated["Finished<br/>validated behavior"]
+  Data["Trusted<br/>deployment data"] --> Validated
+  Gap --> Validated
+  Validated --> Knowledge["Reusable<br/>knowledge"]
+
+  classDef earlier fill:#ffffff,stroke:#94a3b8,stroke-width:2px,color:#1f2430;
+  classDef warning fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#1f2430;
+  classDef meaning fill:#ffffff,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef focus fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class Local earlier;
+  class Gap warning;
+  class Meaning,Data meaning;
+  class Validated,Knowledge focus;

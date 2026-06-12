@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  ID["Primary ID"] --> Match["same record<br/>across paths"] --> Join["joins and<br/>comparisons"]
+  Token["Contract token"] --> Meaning["same asset<br/>meaning"] --> Output["downstream<br/>interpretation"]
+  Join --> Correct["correct output"]
+  Output --> Correct
+
+  classDef source fill:#ffffff,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef meaning fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#1f2430;
+  classDef focus fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  class ID,Token source;
+  class Match,Meaning meaning;
+  class Join,Output,Correct focus;

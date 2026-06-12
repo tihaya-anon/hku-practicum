@@ -131,10 +131,11 @@ Across the practicum, the recurring technical problem was the boundary between c
 
 ## EGLD exposed identifiers and token fields as correctness rules.
 
-| Evidence | Risk | Lesson |
-|---|---|---|
-| ID mismatch | broken joins | IDs carry logic |
-| Token mismatch | wrong meaning | fields carry logic |
+::: {.center}
+\centering
+
+![](../assets/diagrams/egld-correctness-rules.png){fig-alt="A Mermaid diagram showing primary ID and contract token fields flowing into record matching, asset meaning, and correct downstream output." width=86% .diagram}
+:::
 
 ::: {.notes}
 EGLD was the first case where I saw that correctness could depend on very small fields. The primary ID issue was not just a naming problem. If online and offline processing generate different identifiers, downstream records can no longer be joined or compared reliably. The contract token mismatch had a similar effect, because token interpretation affects downstream tables and analysis. These EGLD issues changed how I understood schema work. Identifiers and token fields are not passive data columns. In this pipeline, they are correctness rules that preserve business meaning across processing paths.
@@ -154,11 +155,11 @@ AXL deepened the alignment problem. The offline SQL was useful because it expres
 
 ## Local integration testing turned hidden assumptions into observable checks.
 
-| Before | After |
-|---|---|
-| Code inspection | Kafka input |
-| Manual reasoning | Flink output |
-| Deploy-first confidence | Local E2E comparison |
+::: {.center}
+\centering
+
+![](../assets/diagrams/local-testing-shift.png){fig-alt="A Mermaid before-after diagram showing a shift from inspection-based confidence to observable local end-to-end checks." width=88% .diagram}
+:::
 
 ::: {.notes}
 The local testing setup changed the kind of confidence I could have. Before local end-to-end checks, I could inspect the code and reason about whether it should work. That kind of reasoning was useful, but it was incomplete for streaming systems. After deploying Kafka locally, I could observe the data entering Flink and compare the resulting behavior with offline expectations. This shift moved confidence from inspection to evidence. It also prepared the later procedure improvement, where offline and realtime comparison became part of the local development workflow.
@@ -166,11 +167,11 @@ The local testing setup changed the kind of confidence I could have. Before loca
 
 ## Aggregation and CDC work expanded correctness beyond one transformation job.
 
-| Layer | Check |
-|---|---|
-| Transform | interpretation |
-| Aggregate | derived meaning |
-| CDC / metadata | downstream context |
+::: {.center}
+\centering
+
+![](../assets/diagrams/correctness-layers.png){fig-alt="A Mermaid layered pipeline diagram showing correctness moving from transformation to aggregation, CDC metadata, and downstream tables." width=88% .diagram}
+:::
 
 ::: {.notes}
 As the work expanded, correctness also expanded. Early tasks focused on ingestion and transformation, where the question was whether chain data was interpreted correctly. Aggregation added another layer, because derived tables had to preserve the meaning of the transformed data. Tag propagation introduced metadata as part of correctness: labels and context also had to move through the system. Kafka-to-Hudi CDC extended the same concern into storage and downstream flow. These tasks showed me that a pipeline is not correct only at one job boundary. Correctness has to remain stable as data moves through layers.
@@ -180,11 +181,11 @@ As the work expanded, correctness also expanded. Early tasks focused on ingestio
 
 ## The hardest failures were unproven assumptions, not syntax errors.
 
-| Assumption | Signal | Response |
-|---|---|---|
-| API stable | DGB | track uncertainty |
-| Precision known | DGB | confirm meaning |
-| Code fix enough | ORDI, DYM | backfill |
+::: {.center}
+\centering
+
+![](../assets/diagrams/assumption-response.png){fig-alt="A Mermaid diagram linking unstable assumptions to observed signals and engineering responses." width=88% .diagram}
+:::
 
 ::: {.notes}
 The later logbooks show a different kind of difficulty. The hardest problems were not syntax errors. They were unproven assumptions. DGB depended on an upstream API that had not fully settled, so I could not treat the input as stable. The DGB precision mismatch showed that numeric interpretation needed confirmation. RON contract issues showed that metadata could be missing or wrong. ORDI and DYM showed that a code fix does not automatically repair historical data. These examples made debugging more systematic for me. Instead of asking only where the code is wrong, I learned to ask which assumption the failure is exposing.
@@ -192,11 +193,11 @@ The later logbooks show a different kind of difficulty. The hardest problems wer
 
 ## Multi-chain work separated reusable pipeline patterns from chain-specific risks.
 
-| Reusable pattern | Chain-specific risk |
-|---|---|
-| identifiers, schemas | block structure |
-| comparison, DQC | API maturity |
-| deployment checks | precision rules |
+::: {.center}
+\centering
+
+![](../assets/diagrams/reuse-risk-split.png){fig-alt="A Mermaid split diagram showing reusable pipeline patterns passing through assumption checks before chain-specific risks." width=88% .diagram}
+:::
 
 ::: {.notes}
 Working across multiple chains helped me separate what could be reused from what had to be checked carefully each time. Some parts were reusable: identifier expectations, schema handling, aggregate table patterns, offline-online comparison, DQC, and deployment checks. Other parts remained chain-specific: block structure, contract fields, precision rules, API maturity, and historical data correction. This distinction was important because reuse without checking would be risky, but treating every chain as completely new would be inefficient. The better approach was to reuse the pipeline pattern while making chain-specific assumptions explicit.
@@ -206,11 +207,11 @@ Working across multiple chains helped me separate what could be reused from what
 
 ## Process work converted repeated debugging into repeatable checks.
 
-| Repeated pain | Check created |
-|---|---|
-| manual comparison | offline-realtime comparison |
-| chain onboarding | procedure notes |
-| scaffolding | auto-development skills |
+::: {.center}
+\centering
+
+![](../assets/diagrams/repeatable-checks.png){fig-alt="A Mermaid diagram showing repeated debugging pain points becoming reusable process checks." width=88% .diagram}
+:::
 
 ::: {.notes}
 The process work mattered because repeated bugs should not remain isolated experiences. When the same kinds of checks appeared across chains, I began collecting and improving the development and deployment procedure. Offline and realtime comparison support made consistency problems easier to catch before deployment. Procedure notes made future chain onboarding clearer. Block tracer auto-development skills reduced routine implementation effort, while Codemax prompt and rule learning helped me think about tool assistance more carefully. The important point is that process improvement was not separate from technical work. It made technical correctness more repeatable.
@@ -230,11 +231,11 @@ The main learning outcome can be summarized as a four-step habit. First, underst
 
 ## By the end, "finished" meant validated behavior, not local completion.
 
-| Earlier mindset | Practicum mindset |
-|---|---|
-| Local compile | Expected meaning |
-| One wrong line | Hidden assumption |
-| Deploy as end | Deploy as validation |
+::: {.center}
+\centering
+
+![](../assets/diagrams/finished-validation-shift.png){fig-alt="A Mermaid diagram contrasting local completion with validated behavior and reusable knowledge." width=86% .diagram}
+:::
 
 ::: {.notes}
 By the end of the practicum, my definition of finished had changed. Earlier, I often thought of completion in local terms: the code compiles, the obvious bug is fixed, or the deployment command has run. The practicum made that definition too narrow. A task is finished only when the output matches the expected pipeline meaning, online and offline behavior are aligned, deployed data can be trusted, and historical correction has been considered when necessary. This new definition also changed how I treat notes. In a complex pipeline, notes about assumptions, tests, and fixes are not just personal memory aids. They can become reusable engineering knowledge.
