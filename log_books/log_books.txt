@@ -1,0 +1,95 @@
+  Logbook 1
+
+  II. Reflection on completed tasks
+  During this period, I mainly focused on onboarding and the early development of the EGLD pipeline. In the first week, I completed the Moon Workday courses, set up the basic
+  development environment, including JDK and Git, and configured the necessary authorization such as the GitHub access token. In the second week, I moved into project-related work by
+  studying the EGLD block data structure and starting its implementation. I also reviewed the existing OneStop, Flink, and BNQuery pipeline flow to understand the end-to-end process.
+  By the end of the two weeks, I had built a solid technical foundation and made initial progress on chain-specific development, although deployment debugging was still needed.
+
+  III. Reflection on applied knowledge and skills
+  This period required me to apply both fundamental software engineering skills and practical data engineering knowledge. At the beginning, I used my understanding of development
+  tools and version control to prepare a working environment that matched team requirements. Although environment setup sounds basic, it was essential because later development and
+  deployment work depended on it. After that, I applied my ability to read technical documentation and unfamiliar codebases when learning the EGLD data structure and existing pipeline
+  components. I needed to connect theoretical understanding with implementation details, especially in Flink-related workflows and data processing logic. I also practiced debugging
+  skills during deployment, since the initial EGLD deployment still contained unresolved issues. In addition, I improved my ability to break down a large system into smaller parts,
+  such as separating data structure comprehension, pipeline review, and deployment troubleshooting. This period showed me that successful engineering work depends not only on coding,
+  but also on environment readiness, system understanding, and disciplined investigation.
+
+  IV. Achieved learning outcomes
+  The main learning outcome from this period was that I became familiar with the practical workflow of joining a real engineering project. I learned how important it is to establish a
+  reliable local environment before attempting development or deployment. I also gained a clearer understanding of how blockchain-related data is processed in a production-style
+  pipeline, especially through studying EGLD and reviewing the OneStop, Flink, and BNQuery flow. Another important outcome was improved confidence in approaching an unfamiliar
+  codebase. Instead of expecting instant understanding, I learned to gradually build knowledge by reading structures, tracing data flow, and testing assumptions. I also experienced
+  the difference between completing code locally and making it work in deployment, which highlighted the importance of debugging and validation. Overall, this period helped me
+  transition from preparation into actual technical contribution, and it strengthened my ability to learn independently in a new engineering environment.
+
+  Logbook 2
+
+  II. Reflection on completed tasks
+  In this period, I continued working on EGLD and started learning AXL-related development. I first pushed the EGLD online development close to completion, although there was still a
+  remaining issue involving alignment between the primary ID in online and offline processing. I also spent time learning prompt and rule functions in Codemax and conducted an initial
+  survey of the AXL structure. In the following week, I fixed the EGLD primary ID issue and resolved a contract token mismatch problem. At the same time, I completed local testing for
+  AXL. This two-week period represented a transition from fixing chain-specific issues in an existing pipeline to preparing and validating work for another chain.
+
+  III. Reflection on applied knowledge and skills
+  The work in this period required stronger analytical and debugging ability. For EGLD, I applied problem-solving skills to identify and fix data consistency issues between online and
+  offline logic, especially around primary ID alignment. This required careful comparison of implementations and expected outputs rather than only reading code in isolation. I also
+  handled a contract token mismatch issue, which improved my understanding of how chain-specific data fields can affect downstream correctness. In parallel, I explored Codemax prompt
+  This period helped me deepen my understanding of data consistency and chain-specific adaptation in pipeline development. One key learning outcome was recognizing that online and
+  offline logic must remain aligned, otherwise seemingly small field-level issues can cause significant downstream problems. By fixing the primary ID issue and token mismatch, I
+  became more aware of the need for precision in schema handling and identifier logic. I also learned how to approach a new chain more systematically by first surveying its structure,
+  then testing locally before extending development further. Another learning outcome was improved confidence in handling defects. Rather than seeing bugs as isolated failures, I
+  learned to treat them as indicators of where system assumptions need to be rechecked. My exposure to Codemax prompt and rule functions also broadened my perspective on engineering
+  productivity and tool-assisted development. Overall, this period improved both my technical accuracy and my ability to learn and adapt across different blockchain data pipelines.
+
+  Logbook 3
+
+  II. Reflection on completed tasks
+  During this period, I completed the EGLD online part and shifted my attention to AXL development. I studied the AXL offline SQL logic and applied that understanding to the online
+  Flink code. To support integration testing, I locally deployed Kafka and used it to test the Flink pipeline in a more realistic way. In the following week, I fixed known issues in
+  the AXL offline part and aligned the online part with the offline logic. I also began investigating tag propagation, which introduced a new area beyond basic ingestion and
+  transformation. This period was productive because it combined implementation, environment setup, issue fixing, and deeper investigation into pipeline behavior.
+
+  III. Reflection on applied knowledge and skills
+  This period required me to connect offline and online data processing concepts more carefully. I applied my SQL understanding when analyzing the AXL offline logic, then translated
+  that knowledge into Flink-based online implementation. This was useful because it showed me that the same business logic can appear in different technical forms depending on the
+  environment. I also applied practical system setup skills by deploying Kafka locally for integration testing. This was an important step because local unit-level confidence is not
+  enough for streaming systems; realistic testing conditions help reveal issues earlier. When fixing known issues in the AXL offline part and aligning the online part, I practiced
+  consistency checking and cross-environment reasoning. The investigation into tag propagation also required exploratory skills, since it involved tracing how metadata or labels move
+  across pipeline stages. Compared with earlier periods, I was not only coding features but also building supporting infrastructure for verification and investigating broader data
+  flow behavior. This helped me develop a more complete engineering mindset.
+
+  IV. Achieved learning outcomes
+  The major learning outcome from this period was a stronger understanding of how to bridge offline batch logic and online streaming logic. By studying AXL offline SQL and applying it
+  to Flink code, I learned that correctness depends on preserving business meaning even when implementation technology changes. I also learned the practical value of local
+  infrastructure such as Kafka for integration testing, which made me more aware of the importance of reproducible development environments. Another learning outcome was that issue
+  fixing often improves system understanding more effectively than passive study. By resolving known AXL issues and aligning online behavior with offline expectations, I gained
+  clearer insight into how pipeline components interact. Investigating tag propagation also expanded my awareness of metadata handling, which is often overlooked compared with core
+  transaction logic. Overall, this period strengthened my ability to move from isolated coding tasks to more complete pipeline development, testing, and system-level reasoning.
+
+  Logbook 4
+
+  II. Reflection on completed tasks
+  In this period, I deployed aggregation work for EGLD, AXL, and BABY, and continued investigating broader platform issues. In the first week, I deployed the aggregation components
+  for these chains and investigated the tag propagation batch job. I also spent time studying the onchain-analysis-service codebase to better understand how the surrounding system
+  works. In the next week, I completed deployment of the Flink aggregate tables for EGLD, AXL, and BABY. In addition, I began reviewing the data-pipeline procedure for possible
+  improvements and started investigating the RON chain API data structure. This period marked a shift from individual chain development to broader system review and preparation for
+  future chain onboarding.
+
+  III. Reflection on applied knowledge and skills
+  The tasks in this period required me to work at both implementation and system-review levels. Deploying aggregate tables for multiple chains required attention to reusable patterns
+  across projects while still respecting chain-specific differences. I applied my understanding of Flink pipelines and deployment procedures to move these components into a usable
+  state. Investigating the tag propagation batch job and the onchain-analysis-service codebase pushed me to work beyond immediate task execution and focus more on system
+  comprehension. This involved code reading, dependency tracing, and identifying how different services connect. I also began reviewing the data-pipeline development procedure itself,
+  which required a process-oriented mindset instead of only a coding mindset. When I started investigating the RON chain API data structure, I again applied structured exploration
+  skills to prepare for future development work. This period taught me to balance delivery with reflection: not only finishing deployment tasks, but also examining how the workflow
+  and supporting systems could be improved for better long-term efficiency.
+
+  IV. Achieved learning outcomes
+  This period helped me develop a broader engineering perspective. One key learning outcome was understanding that successful pipeline work is not limited to writing transformation
+  logic; it also includes deployment, aggregation design, system investigation, and process improvement. By deploying aggregate tables for EGLD, AXL, and BABY, I strengthened my
+  ability to generalize implementation patterns across multiple chains. By studying the tag propagation batch job and the onchain-analysis-service codebase, I gained a clearer view of
+  how supporting services contribute to the overall data platform. Another important learning outcome was recognizing the value of reviewing development procedures, not just technical
+  outputs. Improving a workflow can reduce repeated effort and increase quality for future tasks. Finally, my initial investigation into the RON API structure showed me how early
+  technical research supports smoother onboarding of new chains later. Overall, this period improved both my system-level understanding and my readiness to contribute to future
+  pipeline expansion.
