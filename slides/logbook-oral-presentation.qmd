@@ -57,13 +57,23 @@ execute:
   message: false
 ---
 
-## Verifiable Blockchain Data Pipelines {.manual-title}
+## {.manual-title}
 
-::: {.title-meta}
-Oral presentation based on practicum logbooks  
-Yixuan Luo  
-2026-06-12
-:::
+```{=html}
+<div class="title-slide-content">
+  <div class="title-main">Verifiable Blockchain Data Pipelines</div>
+  <div class="title-byline">Yixuan Luo<br>2026-06-12</div>
+</div>
+```
+
+```{=latex}
+\vspace*{0.18\textheight}
+\begin{center}
+{\LARGE\bfseries\color{practicumBlue} Verifiable Blockchain Data Pipelines}\\[1.2em]
+{\large Yixuan Luo}\\[0.35em]
+{\large 2026-06-12}
+\end{center}
+```
 
 ::: {.notes}
 Good morning. This presentation is based on my practicum logbooks, but I will not present them as a weekly task list. The logbooks show a clearer story: my work moved from preparing a development environment to proving that blockchain data kept the same meaning across offline, online, and deployed systems. That shift is the main lesson of the practicum. I learned that pipeline correctness is not a single code result. It is something that has to be made visible through alignment, testing, deployment checks, and reusable procedures.

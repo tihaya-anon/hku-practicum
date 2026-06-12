@@ -78,17 +78,33 @@ body {
   margin-bottom: 0.45em;
 }
 
-.reveal .manual-title h2 {
-  font-size: 1.48em;
-  max-width: 1220px;
+.reveal section.manual-title {
+  align-items: center;
+  display: flex !important;
+  justify-content: center;
+  text-align: center;
 }
 
-.reveal .title-meta {
+.reveal .title-slide-content {
+  margin: 0 auto;
+  max-width: 1180px;
+  transform: translateY(-3%);
+  width: 100%;
+}
+
+.reveal .title-main {
+  color: var(--blue);
+  font-size: 1.58em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.reveal .title-byline {
   color: var(--muted);
   font-size: 0.72em;
   font-weight: 700;
   line-height: 1.65;
-  margin-top: 1.4em;
+  margin-top: 1.45em;
 }
 
 .reveal .columns {
