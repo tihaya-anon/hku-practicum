@@ -113,6 +113,62 @@ body {
   margin: 0;
 }
 
+.reveal .column ul {
+  margin: 0.35em 0 0 1.05em;
+  padding: 0;
+}
+
+.reveal .column li {
+  color: var(--ink);
+  font-size: 0.66em;
+  margin: 0.35em 0;
+}
+
+.reveal .evidence-list,
+.reveal .before-after,
+.reveal .layer-stack {
+  align-items: stretch;
+  margin-top: 1.15em;
+}
+
+.reveal .evidence-list .column,
+.reveal .before-after .column,
+.reveal .layer-stack .column {
+  min-height: 6.7em;
+}
+
+.reveal .before-after .column:nth-child(2) {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--copper);
+  display: flex;
+  font-size: 1.2em;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 6.7em;
+  padding: 0;
+  text-align: center;
+}
+
+.reveal .layer-stack .column {
+  border-top: 5px solid var(--blue);
+}
+
+.reveal .definition-line {
+  background: #fff7ed;
+  border: 2px solid var(--copper);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.15em auto 0.8em;
+  max-width: 1180px;
+  padding: 0.75em 1.1em;
+  text-align: center;
+}
+
 .reveal table {
   border-collapse: collapse;
   font-size: 0.57em;
