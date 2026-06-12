@@ -1,0 +1,267 @@
+---
+pagetitle: "Practicum logbook oral presentation"
+format:
+  revealjs:
+    theme: simple
+    css: ../styles/logbook-presentation.css
+    slide-number: c/t
+    transition: fade
+    width: 1600
+    height: 900
+    controls: true
+    progress: true
+  beamer:
+    aspectratio: 169
+    pdf-engine: lualatex
+    theme: default
+    colortheme: default
+    fonttheme: professionalfonts
+    slide-level: 2
+    section-titles: false
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \usepackage{booktabs}
+        \setsansfont{Noto Sans}
+        \setmainfont{Noto Sans}
+        \setmonofont{Noto Sans Mono}
+        \definecolor{practicumCopper}{HTML}{8F2D14}
+        \definecolor{practicumBlue}{HTML}{244F8F}
+        \definecolor{practicumInk}{HTML}{1F2430}
+        \definecolor{practicumMuted}{HTML}{64748B}
+        \definecolor{practicumRule}{HTML}{CBD5E1}
+        \setbeamercolor{title}{fg=practicumBlue}
+        \setbeamercolor{frametitle}{fg=practicumBlue}
+        \setbeamercolor{normal text}{fg=practicumInk,bg=white}
+        \setbeamercolor{structure}{fg=practicumBlue}
+        \setbeamercolor{section in head/foot}{fg=practicumBlue,bg=white}
+        \setbeamercolor{section in head/foot shaded}{fg=practicumMuted,bg=white}
+        \setbeamercolor{page number in head/foot}{fg=practicumInk}
+        \setbeamertemplate{navigation symbols}{}
+        \setbeamertemplate{headline}{
+          \leavevmode
+          \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1.1em,rightskip=1.1em]{section in head/foot}
+            \insertsectionnavigationhorizontal{\paperwidth}{}{}
+          \end{beamercolorbox}
+          {\color{practicumRule}\hrule height 0.35pt}
+        }
+        \setbeamertemplate{footline}{
+          \hfill{\usebeamercolor[fg]{page number in head/foot}\insertframenumber\,/\,\inserttotalframenumber}
+          \hspace{1.2em}\vspace{0.8ex}
+        }
+        \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+        \setbeamerfont{normal text}{size=\small}
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Verifiable Blockchain Data Pipelines {.manual-title}
+
+::: {.title-meta}
+Oral presentation based on practicum logbooks  
+Yixuan Luo  
+2026-06-12
+:::
+
+::: {.notes}
+Good morning. This presentation is based on my practicum logbooks, but I will not present them as a weekly task list. The logbooks show a clearer story: my work moved from preparing a development environment to proving that blockchain data kept the same meaning across offline, online, and deployed systems. That shift is the main lesson of the practicum. I learned that pipeline correctness is not a single code result. It is something that has to be made visible through alignment, testing, deployment checks, and reusable procedures.
+:::
+
+## The practicum followed a four-part engineering progression.
+
+:::: {.columns}
+::: {.column width="25%"}
+### 1. Orientation
+
+Map the system context.
+:::
+
+::: {.column width="25%"}
+### 2. Alignment
+
+Align offline and online behavior.
+:::
+
+::: {.column width="25%"}
+### 3. Ambiguity
+
+Expose unproven assumptions.
+:::
+
+::: {.column width="25%"}
+### 4. Transfer
+
+Turn fixes into repeatable checks.
+:::
+::::
+
+::: {.notes}
+The structure of the talk follows four questions. First, I had to understand the system I was entering. Second, I had to align online behavior with offline meaning, especially in EGLD and AXL. Third, I had to handle ambiguity when upstream data, contract metadata, or precision rules were not fully settled. Finally, I had to turn repeated debugging into a more repeatable workflow. These four questions connect the individual tasks into one argument about engineering growth.
+:::
+
+# Orientation
+
+## The logbooks show a shift from access setup to platform responsibility.
+
+::: {.center}
+\centering
+
+![](../assets/diagrams/practicum-journey.png){fig-alt="A four-stage Mermaid flow from onboarding to platform work." width=90% .diagram}
+:::
+
+::: {.notes}
+The first pattern in the logbooks is a movement from access to responsibility. At the beginning, my work was mostly about becoming able to contribute: completing courses, setting up JDK and Git, and configuring access. Once that foundation was in place, the work moved into pipeline comprehension through EGLD and the OneStop, Flink, and BNQuery flow. After that, the central issue became consistency: primary IDs, token mapping, and offline-online alignment. By the later stages, aggregation, CDC, tag propagation, and new chain onboarding pushed the work beyond a single job. This sequence matters because it explains why the practicum became less about isolated tasks and more about platform reasoning.
+:::
+
+## Chain-specific data had to satisfy shared platform expectations.
+
+::: {.center}
+\centering
+
+![](../assets/diagrams/correctness-bridge.png){fig-alt="A Mermaid bridge diagram connecting chain-specific inputs to shared platform outputs through identifiers, schema alignment, comparison, and checks." width=96% .diagram}
+:::
+
+::: {.notes}
+Across the practicum, the recurring technical problem was the boundary between chain-specific data and shared platform expectations. Each chain had its own structure, API behavior, and field-level details. The platform, however, still needed stable identifiers, consistent schemas, aligned offline and online outputs, and trustworthy aggregate tables. That boundary explains why small differences were important. A primary ID mismatch, a token mapping error, or a precision assumption could break the meaning that downstream systems expected. My role was therefore not only to implement chain logic, but to connect that logic to the platform's correctness requirements.
+:::
+
+# Alignment
+
+## EGLD exposed identifiers and token fields as correctness rules.
+
+| Evidence | Risk | Lesson |
+|---|---|---|
+| ID mismatch | broken joins | IDs carry logic |
+| Token mismatch | wrong meaning | fields carry logic |
+
+::: {.notes}
+EGLD was the first case where I saw that correctness could depend on very small fields. The primary ID issue was not just a naming problem. If online and offline processing generate different identifiers, downstream records can no longer be joined or compared reliably. The contract token mismatch had a similar effect, because token interpretation affects downstream tables and analysis. These EGLD issues changed how I understood schema work. Identifiers and token fields are not passive data columns. In this pipeline, they are correctness rules that preserve business meaning across processing paths.
+:::
+
+## AXL forced the expected SQL result to survive a streaming implementation.
+
+::: {.center}
+\centering
+
+![](../assets/diagrams/offline-online-validation.png){fig-alt="A Mermaid validation flow from offline SQL and Kafka input to Flink implementation, output comparison, deployment check, and mismatch feedback." width=90% .diagram}
+:::
+
+::: {.notes}
+AXL deepened the alignment problem. The offline SQL was useful because it expressed the expected business result. The online Flink code then had to preserve that same result under streaming conditions. This was not a direct syntax translation. A batch query and a streaming job organize computation differently, so the main question was whether the business meaning survived the change in execution model. Local Kafka testing helped answer that question because it gave the Flink job realistic input and made the output observable before deployment.
+:::
+
+## Local integration testing turned hidden assumptions into observable checks.
+
+| Before | After |
+|---|---|
+| Code inspection | Kafka input |
+| Manual reasoning | Flink output |
+| Deploy-first confidence | Local E2E comparison |
+
+::: {.notes}
+The local testing setup changed the kind of confidence I could have. Before local end-to-end checks, I could inspect the code and reason about whether it should work. That kind of reasoning was useful, but it was incomplete for streaming systems. After deploying Kafka locally, I could observe the data entering Flink and compare the resulting behavior with offline expectations. This shift moved confidence from inspection to evidence. It also prepared the later procedure improvement, where offline and realtime comparison became part of the local development workflow.
+:::
+
+## Aggregation and CDC work expanded correctness beyond one transformation job.
+
+| Layer | Check |
+|---|---|
+| Transform | interpretation |
+| Aggregate | derived meaning |
+| CDC / metadata | downstream context |
+
+::: {.notes}
+As the work expanded, correctness also expanded. Early tasks focused on ingestion and transformation, where the question was whether chain data was interpreted correctly. Aggregation added another layer, because derived tables had to preserve the meaning of the transformed data. Tag propagation introduced metadata as part of correctness: labels and context also had to move through the system. Kafka-to-Hudi CDC extended the same concern into storage and downstream flow. These tasks showed me that a pipeline is not correct only at one job boundary. Correctness has to remain stable as data moves through layers.
+:::
+
+# Ambiguity
+
+## The hardest failures were unproven assumptions, not syntax errors.
+
+| Assumption | Signal | Response |
+|---|---|---|
+| API stable | DGB | track uncertainty |
+| Precision known | DGB | confirm meaning |
+| Code fix enough | ORDI, DYM | backfill |
+
+::: {.notes}
+The later logbooks show a different kind of difficulty. The hardest problems were not syntax errors. They were unproven assumptions. DGB depended on an upstream API that had not fully settled, so I could not treat the input as stable. The DGB precision mismatch showed that numeric interpretation needed confirmation. RON contract issues showed that metadata could be missing or wrong. ORDI and DYM showed that a code fix does not automatically repair historical data. These examples made debugging more systematic for me. Instead of asking only where the code is wrong, I learned to ask which assumption the failure is exposing.
+:::
+
+## Multi-chain work separated reusable pipeline patterns from chain-specific risks.
+
+| Reusable pattern | Chain-specific risk |
+|---|---|
+| identifiers, schemas | block structure |
+| comparison, DQC | API maturity |
+| deployment checks | precision rules |
+
+::: {.notes}
+Working across multiple chains helped me separate what could be reused from what had to be checked carefully each time. Some parts were reusable: identifier expectations, schema handling, aggregate table patterns, offline-online comparison, DQC, and deployment checks. Other parts remained chain-specific: block structure, contract fields, precision rules, API maturity, and historical data correction. This distinction was important because reuse without checking would be risky, but treating every chain as completely new would be inefficient. The better approach was to reuse the pipeline pattern while making chain-specific assumptions explicit.
+:::
+
+# Transfer
+
+## Process work converted repeated debugging into repeatable checks.
+
+| Repeated pain | Check created |
+|---|---|
+| manual comparison | offline-realtime comparison |
+| chain onboarding | procedure notes |
+| scaffolding | auto-development skills |
+
+::: {.notes}
+The process work mattered because repeated bugs should not remain isolated experiences. When the same kinds of checks appeared across chains, I began collecting and improving the development and deployment procedure. Offline and realtime comparison support made consistency problems easier to catch before deployment. Procedure notes made future chain onboarding clearer. Block tracer auto-development skills reduced routine implementation effort, while Codemax prompt and rule learning helped me think about tool assistance more carefully. The important point is that process improvement was not separate from technical work. It made technical correctness more repeatable.
+:::
+
+## A four-step engineering loop emerged from the practicum.
+
+::: {.center}
+\centering
+
+![](../assets/diagrams/engineering-loop.png){fig-alt="A Mermaid loop showing understand, align, test, and improve as a repeated engineering habit." width=86% .diagram}
+:::
+
+::: {.notes}
+The main learning outcome can be summarized as a four-step habit. First, understand the system before changing it. That habit came from tracing pipeline flow, APIs, services, and metadata. Second, align meaning across environments, especially between offline SQL and online Flink. Third, test assumptions with observable evidence through Kafka, local end-to-end checks, DQC, and backfill validation. Fourth, improve the workflow when the same work repeats. This loop is now the clearest way I describe my growth during the practicum.
+:::
+
+## By the end, "finished" meant validated behavior, not local completion.
+
+| Earlier mindset | Practicum mindset |
+|---|---|
+| Local compile | Expected meaning |
+| One wrong line | Hidden assumption |
+| Deploy as end | Deploy as validation |
+
+::: {.notes}
+By the end of the practicum, my definition of finished had changed. Earlier, I often thought of completion in local terms: the code compiles, the obvious bug is fixed, or the deployment command has run. The practicum made that definition too narrow. A task is finished only when the output matches the expected pipeline meaning, online and offline behavior are aligned, deployed data can be trusted, and historical correction has been considered when necessary. This new definition also changed how I treat notes. In a complex pipeline, notes about assumptions, tests, and fixes are not just personal memory aids. They can become reusable engineering knowledge.
+:::
+
+## The practicum linked technical growth with engineering judgment.
+
+:::: {.columns}
+::: {.column width="33%"}
+### Technical growth
+
+Flink, SQL, Kafka, CDC, aggregation, DQC
+:::
+
+::: {.column width="33%"}
+### Engineering judgment
+
+Assumptions, upstream uncertainty, validation, backfill
+:::
+
+::: {.column width="33%"}
+### Professional growth
+
+Independent investigation and evidence-based communication
+:::
+::::
+
+::: {.notes}
+My final takeaway is that the practicum prepared me for data engineering work where correctness depends on systems rather than single files. Technically, I gained practical experience with Flink, SQL, Kafka, CDC, aggregation, and DQC. More importantly, I learned how to reason about assumptions, upstream uncertainty, validation, and backfill. Professionally, I became more confident in independent investigation, but also more aware of when collaboration is necessary. When a problem depends on upstream data or missing metadata, asking for help is most effective after collecting evidence and narrowing the uncertainty. That is the engineering habit I will carry forward from this practicum. Thank you.
+:::

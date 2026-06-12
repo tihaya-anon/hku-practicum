@@ -1,0 +1,179 @@
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("../assets/fonts/MapleMono-NF-CN-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("../assets/fonts/MapleMono-NF-CN-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --slide-bg: #f8fafc;
+  --panel-bg: #ffffff;
+  --panel-alt: #f1f5f9;
+  --ink: #1f2430;
+  --muted: #5c6470;
+  --rule: #cbd5e1;
+  --copper: #8f2d14;
+  --teal: #0f766e;
+  --blue: #244f8f;
+}
+
+body {
+  background: var(--slide-bg);
+}
+
+.reveal {
+  color: var(--ink);
+  font-family:
+    "Noto Sans",
+    "Noto Sans CJK SC",
+    "Source Han Sans SC",
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Avenir Next",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+.reveal h1 {
+  color: var(--blue);
+  font-size: 1.6em;
+}
+
+.reveal h2 {
+  font-size: 1.18em;
+  margin-bottom: 0.7em;
+  max-width: 1320px;
+}
+
+.reveal h3 {
+  color: var(--copper);
+  font-size: 0.72em;
+  margin-bottom: 0.45em;
+}
+
+.reveal .manual-title h2 {
+  font-size: 1.48em;
+  max-width: 1220px;
+}
+
+.reveal .title-meta {
+  color: var(--muted);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.65;
+  margin-top: 1.4em;
+}
+
+.reveal .columns {
+  gap: 0.8em;
+}
+
+.reveal .center {
+  text-align: center;
+}
+
+.reveal .column {
+  background: var(--panel-bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  min-height: 8.2em;
+  padding: 0.7em 0.75em;
+}
+
+.reveal .column p {
+  color: var(--ink);
+  font-size: 0.68em;
+  margin: 0;
+}
+
+.reveal table {
+  border-collapse: collapse;
+  font-size: 0.57em;
+  line-height: 1.28;
+  margin: 0;
+  width: 100%;
+}
+
+.reveal img.diagram {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  display: block;
+  margin: 0.1em auto 0;
+  max-height: 590px;
+  object-fit: contain;
+  padding: 0.15em;
+}
+
+.reveal th,
+.reveal td {
+  border: 1px solid var(--rule);
+  padding: 0.58em 0.65em;
+  vertical-align: top;
+}
+
+.reveal th {
+  background: #e2e8f0;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.reveal tr:nth-child(even) td {
+  background: #ffffff;
+}
+
+.reveal tr:nth-child(odd) td {
+  background: var(--panel-alt);
+}
+
+.reveal strong {
+  color: var(--blue);
+}
+
+.reveal code {
+  color: var(--teal);
+  font-family:
+    "Maple Mono NF CN",
+    "Noto Sans Mono",
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+}
+
+.reveal .slide-number {
+  color: var(--muted);
+}
+
+.reveal .progress {
+  color: var(--teal);
+}
+
+.reveal .notes {
+  display: none;
+}

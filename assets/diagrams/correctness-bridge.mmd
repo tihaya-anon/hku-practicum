@@ -1,0 +1,41 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2430", "primaryBorderColor": "#244f8f", "lineColor": "#64748b", "tertiaryColor": "#f1f5f9", "fontFamily": "Noto Sans, Arial"}}}%%
+flowchart LR
+  subgraph S["Chain-specific inputs"]
+    S1["Block structure"]
+    S2["Token fields"]
+    S3["API maturity"]
+    S4["Precision rules"]
+  end
+
+  subgraph B["Correctness bridge"]
+    B1["Stable identifiers"]
+    B2["Schema alignment"]
+    B3["Offline-online comparison"]
+    B4["DQC and deployment checks"]
+  end
+
+  subgraph P["Shared platform outputs"]
+    P1["Realtime tables"]
+    P2["Aggregate tables"]
+    P3["Metadata propagation"]
+    P4["Downstream analysis"]
+  end
+
+  S1 --> B1
+  S2 --> B2
+  S3 --> B3
+  S4 --> B4
+  B1 --> P1
+  B2 --> P1
+  B3 --> P2
+  B4 --> P3
+  P1 --> P4
+  P2 --> P4
+  P3 --> P4
+
+  classDef input fill:#eff6ff,stroke:#244f8f,stroke-width:2px,color:#1f2430;
+  classDef bridge fill:#fff7ed,stroke:#8f2d14,stroke-width:3px,color:#1f2430;
+  classDef output fill:#f8fafc,stroke:#475569,stroke-width:2px,color:#1f2430;
+  class S1,S2,S3,S4 input;
+  class B1,B2,B3,B4 bridge;
+  class P1,P2,P3,P4 output;
